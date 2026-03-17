@@ -1,0 +1,47 @@
+{
+  "project": {
+    "name": "DeepSeek Code Completion Assistant",
+    "version": "0.1.0",
+    "description": "Locally-running AI-powered code completion system"
+  },
+  "training": {
+    "model_name": "deepseek-ai/deepseek-coder-1.3b-base",
+    "batch_size": 4,
+    "gradient_accumulation_steps": 4,
+    "learning_rate": 0.0002,
+    "num_epochs": 3,
+    "max_seq_length": 2048,
+    "warmup_steps": 100,
+    "lora": {
+      "r": 8,
+      "alpha": 16,
+      "target_modules": ["q_proj", "v_proj"],
+      "dropout": 0.05
+    },
+    "quantization": {
+      "load_in_4bit": true,
+      "bnb_4bit_compute_dtype": "float16",
+      "bnb_4bit_use_double_quant": true,
+      "bnb_4bit_quant_type": "nf4"
+    }
+  },
+  "data": {
+    "languages": ["python", "typescript", "javascript", "java", "cpp"],
+    "max_examples": 10000,
+    "train_split": 0.9,
+    "val_split": 0.1
+  },
+  "serving": {
+    "host": "0.0.0.0",
+    "port": 8000,
+    "max_tokens": 128,
+    "temperature": 0.2,
+    "stop_tokens": ["\n\n", "```"]
+  },
+  "context_retrieval": {
+    "enabled": true,
+    "top_k": 3,
+    "min_similarity": 0.3,
+    "max_features": 5000
+  }
+}

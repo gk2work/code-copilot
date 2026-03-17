@@ -1,0 +1,53 @@
+{
+    "description": "Example training configuration for DeepSeek Code Completion Assistant",
+    "data": {
+        "languages": [
+            "python",
+            "typescript",
+            "javascript",
+            "java",
+            "cpp"
+        ],
+        "num_samples": 10000,
+        "max_length": 2048,
+        "sources": [
+            "bigcode/the-stack"
+        ]
+    },
+    "model": {
+        "model_name": "deepseek-ai/deepseek-coder-1.3b-base",
+        "device": "auto"
+    },
+    "training": {
+        "batch_size": 4,
+        "gradient_accumulation_steps": 4,
+        "learning_rate": 2e-4,
+        "epochs": 3,
+        "warmup_steps": 100,
+        "save_steps": 500
+    },
+    "lora": {
+        "lora_rank": 8,
+        "lora_alpha": 16,
+        "lora_dropout": 0.05,
+        "target_modules": [
+            "q_proj",
+            "v_proj"
+        ]
+    },
+    "optimization": {
+        "gradient_checkpointing": true,
+        "use_8bit_optimizer": true,
+        "memory_limit": 7.0
+    },
+    "output": {
+        "output": "./adapters",
+        "save_tokenizer": true,
+        "save_metrics": true
+    },
+    "logging": {
+        "log_level": "INFO",
+        "log_file": "training.log",
+        "log_steps": 100
+    }
+}

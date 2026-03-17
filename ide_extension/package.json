@@ -1,0 +1,94 @@
+{
+    "name": "deepseek-code-completion",
+    "displayName": "DeepSeek Code Completion Assistant",
+    "description": "Locally-running AI-powered code completion using DeepSeek-Coder",
+    "version": "0.1.0",
+    "publisher": "deepseek",
+    "engines": {
+        "vscode": "^1.80.0"
+    },
+    "categories": [
+        "Programming Languages",
+        "Machine Learning"
+    ],
+    "activationEvents": [
+        "onLanguage:python",
+        "onLanguage:typescript",
+        "onLanguage:javascript",
+        "onLanguage:java",
+        "onLanguage:cpp"
+    ],
+    "main": "./dist/extension.js",
+    "contributes": {
+        "configuration": {
+            "title": "DeepSeek Code Completion",
+            "properties": {
+                "deepseek.serverUrl": {
+                    "type": "string",
+                    "default": "http://localhost:8000",
+                    "description": "URL of the DeepSeek completion server"
+                },
+                "deepseek.timeout": {
+                    "type": "number",
+                    "default": 3000,
+                    "description": "Request timeout in milliseconds"
+                },
+                "deepseek.enabledLanguages": {
+                    "type": "array",
+                    "default": [
+                        "python",
+                        "typescript",
+                        "javascript",
+                        "java",
+                        "cpp"
+                    ],
+                    "description": "Programming languages to enable completions for"
+                },
+                "deepseek.debounceDelay": {
+                    "type": "number",
+                    "default": 300,
+                    "description": "Debounce delay in milliseconds before sending completion request"
+                }
+            }
+        },
+        "commands": [
+            {
+                "command": "deepseek.toggleCompletion",
+                "title": "Toggle DeepSeek Completion",
+                "category": "DeepSeek"
+            }
+        ],
+        "keybindings": [
+            {
+                "command": "deepseek.acceptCompletion",
+                "key": "tab",
+                "when": "inlineSuggestionVisible && !editorReadonly && !suggestWidgetVisible"
+            },
+            {
+                "command": "deepseek.rejectCompletion",
+                "key": "escape",
+                "when": "inlineSuggestionVisible && !editorReadonly"
+            }
+        ]
+    },
+    "scripts": {
+        "vscode:prepublish": "npm run package",
+        "compile": "webpack",
+        "watch": "webpack --watch",
+        "package": "webpack --mode production --devtool hidden-source-map"
+    },
+    "devDependencies": {
+        "@types/node": "^20.0.0",
+        "@types/vscode": "^1.80.0",
+        "@typescript-eslint/eslint-plugin": "^6.0.0",
+        "@typescript-eslint/parser": "^6.0.0",
+        "eslint": "^8.50.0",
+        "ts-loader": "^9.5.0",
+        "typescript": "^5.2.0",
+        "webpack": "^5.89.0",
+        "webpack-cli": "^5.1.0"
+    },
+    "dependencies": {
+        "axios": "^1.6.0"
+    }
+}

@@ -1,0 +1,31 @@
+{
+    "description": "Example server configuration for DeepSeek Code Completion Assistant",
+    "model": {
+        "model_path": "./adapters",
+        "base_model": "deepseek-ai/deepseek-coder-1.3b-base"
+    },
+    "server": {
+        "host": "127.0.0.1",
+        "port": 8000,
+        "workers": 1
+    },
+    "context_retrieval": {
+        "enable_context": true,
+        "repo_path": ".",
+        "context_snippets": 3,
+        "min_similarity": 0.3
+    },
+    "generation": {
+        "max_tokens": 128,
+        "temperature": 0.2,
+        "timeout": 30
+    },
+    "system": {
+        "device": "auto",
+        "memory_limit": 7.0
+    },
+    "logging": {
+        "log_level": "INFO",
+        "log_file": "server.log"
+    }
+}
